@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carrefour Kenya – Online Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #e2001a;
+    --blue: #004b9b;
+    --dark: #1a1a2e;
+    --light-bg: #f5f5f5;
+    --white: #ffffff;
+    --gold: #f0a500;
+    --gray: #888;
+    --card-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--light-bg);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--blue);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  }
+
+  .header-top {
+    background: var(--red);
+    text-align: center;
+    padding: 6px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    color: white;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 32px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 42px;
+    height: 42px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--blue);
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    color: white;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .logo-sub {
+    font-size: 9px;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    display: block;
+    margin-top: -4px;
+  }
+
+  .search-bar {
+    flex: 1;
+    max-width: 480px;
+    margin: 0 24px;
+    display: flex;
+    background: white;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .search-bar input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-family: 'Lato', sans-serif;
+  }
+
+  .search-bar button {
+    background: var(--red);
+    border: none;
+    color: white;
+    padding: 0 18px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.2s;
+  }
+
+  .search-bar button:hover { background: #c0001a; }
+
+  .nav-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .cart-btn {
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    position: relative;
+  }
+
+  .cart-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(240,165,0,0.4); }
+
+  .cart-count {
+    background: var(--red);
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  /* ── CATEGORIES ── */
+  .categories-bar {
+    background: white;
+    border-bottom: 2px solid #eee;
+  }
+
+  .categories-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+
+  .cat-btn {
+    background: none;
+    border: none;
+    padding: 14px 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    color: var(--dark);
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .cat-btn:hover, .cat-btn.active {
+    color: var(--red);
+    border-bottom-color: var(--red);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--blue) 0%, #002f6c 50%, var(--dark) 100%);
+    padding: 60px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(226,0,26,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero p {
+    color: rgba(255,255,255,0.75);
+    font-size: 16px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    padding: 8px 24px;
+    border-radius: 2px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── PRODUCTS ── */
+  .products-section {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 32px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+
+  .section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--dark);
+    position: relative;
+    padding-left: 16px;
+  }
+
+  .section-title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: var(--red);
+    border-radius: 2px;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .product-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 36px rgba(0,0,0,0.13);
+  }
+
+  .product-card.hidden { display: none; }
+
+  .badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--red);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 2;
+  }
+
+  .badge.new { background: var(--blue); }
+  .badge.hot { background: var(--gold); color: var(--dark); }
+
+  .product-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+  }
+
+  .product-body {
+    padding: 14px 16px 16px;
+  }
+
+  .product-category {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gray);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .product-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    color: var(--dark);
+  }
+
+  .product-price {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--red);
+  }
+
+  .product-price .currency {
+    font-size: 12px;
+    font-weight: 600;
+    vertical-align: super;
+    margin-right: 2px;
+  }
+
+  .old-price {
+    font-size: 12px;
+    color: var(--gray);
+    text-decoration: line-through;
+    margin-left: 8px;
+    font-weight: 400;
+  }
+
+  .add-btn {
+    width: 100%;
+    margin-top: 12px;
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .add-btn:hover { background: var(--red); }
+  .add-btn.added { background: #28a745; }
+
+  /* ── CART MODAL ── */
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 200;
+    backdrop-filter: blur(3px);
+  }
+
+  .overlay.active { display: flex; align-items: flex-start; justify-content: flex-end; }
+
+  .cart-panel {
+    background: white;
+    width: 420px;
+    max-width: 100vw;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 28px 24px;
+    animation: slideIn 0.3s ease;
+  }
+
+  @keyframes slideIn {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+
+  .cart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .cart-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .close-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--gray);
+    transition: color 0.2s;
+  }
+
+  .close-btn:hover { color: var(--red); }
+
+  .cart-item {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+    align-items: center;
+  }
+
+  .cart-item-emoji {
+    font-size: 36px;
+    flex-shrink: 0;
+    width: 52px;
+    text-align: center;
+  }
+
+  .cart-item-info { flex: 1; }
+
+  .cart-item-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+
+  .cart-item-price {
+    color: var(--red);
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .qty-btn {
+    background: var(--light-bg);
+    border: 1px solid #ddd;
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+  }
+
+  .qty-btn:hover { background: var(--red); color: white; border-color: var(--red); }
+
+  .qty-num {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    min-width: 24px;
+    text-align: center;
+  }
+
+  .remove-btn {
+    background: none;
+    border: none;
+    color: var(--gray);
+    cursor: pointer;
+    font-size: 18px;
+    padding: 4px;
+    transition: color 0.2s;
+  }
+
+  .remove-btn:hover { color: var(--red); }
+
+  .cart-empty {
+    text-align: center;
+    padding: 48px 0;
+    color: var(--gray);
+  }
+
+  .cart-empty .empty-icon { font-size: 56px; margin-bottom: 16px; }
+
+  .cart-summary {
+    margin-top: 24px;
+    border-top: 2px solid var(--dark);
+    padding-top: 18px;
+  }
+
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+
+  .summary-total {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--red);
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* ── CHECKOUT FORM ── */
+  .checkout-section {
+    margin-top: 24px;
+  }
+
+  .checkout-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 16px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--blue);
+  }
+
+  .mpesa-logo {
+    background: #00a651;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    color: var(--gray);
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: 'Lato', sans-serif;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-group input:focus { border-color: var(--blue); }
+
+  .mpesa-info {
+    background: linear-gradient(135deg, #00a651, #007a3d);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    color: white;
+  }
+
+  .mpesa-info .till-label {
+    font-size: 11px;
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .mpesa-info .till-number {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    letter-spacing: 3px;
+  }
+
+  .mpesa-info .till-name {
+    font-size: 12px;
+    opacity: 0.8;
+    margin-top: 4px;
+  }
+
+  .mpesa-steps {
+    background: #f0f9f4;
+    border: 1px solid #c3e6cb;
+    border-radius: 6px;
+    padding: 14px;
+    margin-bottom: 16px;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #2d6a4f;
+  }
+
+  .mpesa-steps strong {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    color: #1b4332;
+  }
+
+  .mpesa-steps ol { padding-left: 18px; }
+
+  .checkout-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--red), #c0001a);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 4px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 6px;
+  }
+
+  .checkout-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(226,0,26,0.4);
+  }
+
+  /* ── SUCCESS ── */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 32px 0;
+  }
+
+  .success-msg .check { font-size: 56px; }
+
+  .success-msg h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    margin: 12px 0 8px;
+    color: #28a745;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 28px;
+    font-size: 13px;
+    margin-top: 40px;
+  }
+
+  footer strong { color: white; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--dark);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 6px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    z-index: 999;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .toast .toast-icon { font-size: 18px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-top">🚚 FREE DELIVERY on orders above KES 2,000 &nbsp;|&nbsp; PAY via M-Pesa: 0769014233</div>
+  <nav>
+    <a href="#" class="logo">
+      <div class="logo-icon">C</div>
+      <div>
+        <span class="logo-text">Carrefour</span>
+        <span class="logo-sub">Kenya</span>
+      </div>
+    </a>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search products…" oninput="filterProducts()">
+      <button>🔍</button>
+    </div>
+    <div class="nav-actions">
+      <button class="cart-btn" onclick="openCart()">
+        🛒 Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- CATEGORIES -->
+<div class="categories-bar">
+  <div class="categories-inner">
+    <button class="cat-btn active" onclick="filterCategory('all', this)">All</button>
+    <button class="cat-btn" onclick="filterCategory('groceries', this)">Groceries</button>
+    <button class="cat-btn" onclick="filterCategory('beverages', this)">Beverages</button>
+    <button class="cat-btn" onclick="filterCategory('dairy', this)">Dairy</button>
+    <button class="cat-btn" onclick="filterCategory('household', this)">Household</button>
+    <button class="cat-btn" onclick="filterCategory('fresh', this)">Fresh Produce</button>
+    <button class="cat-btn" onclick="filterCategory('snacks', this)">Snacks</button>
+    <button class="cat-btn" onclick="filterCategory('personal', this)">Personal Care</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Shop Smart, Save More</h1>
+  <p>Quality products delivered to your doorstep anywhere in Kenya</p>
+  <div class="hero-badge">🇰🇪 Pay with M-Pesa</div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="products-section">
+  <div class="section-header">
+    <h2 class="section-title">Our Products</h2>
+    <span id="productCount" style="font-size:13px;color:var(--gray)"></span>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Carrefour Kenya Online Store</strong><br>
+  M-Pesa: <strong>0769014233</strong> &nbsp;|&nbsp; © 2025 All rights reserved<br>
+  <small>Free delivery on orders over KES 2,000</small>
+</footer>
+
+<!-- CART PANEL -->
+<div class="overlay" id="overlay" onclick="closeOnOverlay(event)">
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <div class="cart-title">🛒 Your Cart</div>
+      <button class="close-btn" onclick="closeCart()">✕</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div id="cartSummary" style="display:none">
+      <div class="cart-summary">
+        <div class="summary-row"><span>Subtotal</span><span id="subtotalVal"></span></div>
+        <div class="summary-row"><span>Delivery</span><span id="deliveryVal"></span></div>
+        <div class="summary-total"><span>Total</span><span id="totalVal"></span></div>
+      </div>
+
+      <div class="checkout-section">
+        <div class="checkout-title">
+          Pay via <span class="mpesa-logo">M-PESA</span>
+        </div>
+
+        <div class="mpesa-info">
+          <div class="till-label">Send payment to</div>
+          <div class="till-number">0769014233</div>
+          <div class="till-name">Carrefour Kenya Store</div>
+        </div>
+
+        <div class="mpesa-steps">
+          <strong>How to pay:</strong>
+          <ol>
+            <li>Go to M-Pesa on your phone</li>
+            <li>Select <em>Send Money</em></li>
+            <li>Enter <strong>0769014233</strong></li>
+            <li>Enter the total amount shown above</li>
+            <li>Enter your M-Pesa PIN & confirm</li>
+            <li>Fill the form below & submit order</li>
+          </ol>
+        </div>
+
+        <div class="form-group">
+          <label>Your Full Name</label>
+          <input type="text" id="buyerName" placeholder="e.g. Donald Kamau">
+        </div>
+        <div class="form-group">
+          <label>Your Phone Number</label>
+          <input type="tel" id="buyerPhone" placeholder="e.g. 0712345678">
+        </div>
+        <div class="form-group">
+          <label>Delivery Address</label>
+          <input type="text" id="buyerAddress" placeholder="e.g. Nairobi CBD, Moi Avenue">
+        </div>
+        <div class="form-group">
+          <label>M-Pesa Transaction Code</label>
+          <input type="text" id="mpesaCode" placeholder="e.g. QHX1234ABC">
+        </div>
+
+        <button class="checkout-btn" onclick="placeOrder()">✅ Confirm Order</button>
+      </div>
+
+      <div class="success-msg" id="successMsg">
+        <div class="check">🎉</div>
+        <h3>Order Placed!</h3>
+        <p>Thank you! We'll confirm your order shortly via SMS.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✅</span>
+  <span id="toastMsg">Added to cart!</span>
+</div>
+
+<script>
+  const products = [
+    { id:1, name:"Unga Pembe Maize Flour 2kg", price:195, old:220, cat:"groceries", badge:"SALE", emoji:"🌽" },
+    { id:2, name:"Sunflower Cooking Oil 2L", price:380, old:420, cat:"groceries", badge:"SALE", emoji:"🫙" },
+    { id:3, name:"Basmati Rice 5kg", price:650, old:null, cat:"groceries", badge:null, emoji:"🍚" },
+    { id:4, name:"Weetabix Cereal 430g", price:299, old:null, cat:"groceries", badge:"NEW", emoji:"🥣" },
+    { id:5, name:"Brookside Full Cream Milk 500ml", price:75, old:null, cat:"dairy", badge:null, emoji:"🥛" },
+    { id:6, name:"Brookside Yoghurt Strawberry 400g", price:120, old:null, cat:"dairy", badge:"HOT", emoji:"🍓" },
+    { id:7, name:"KCC Butter 250g", price:215, old:240, cat:"dairy", badge:"SALE", emoji:"🧈" },
+    { id:8, name:"Gouda Cheese Slices 150g", price:310, old:null, cat:"dairy", badge:"NEW", emoji:"🧀" },
+    { id:9, name:"Coca-Cola 2L", price:175, old:null, cat:"beverages", badge:null, emoji:"🥤" },
+    { id:10, name:"Minute Maid Orange Juice 1L", price:180, old:210, cat:"beverages", badge:"SALE", emoji:"🍊" },
+    { id:11, name:"Kenya Tea Gold 100 bags", price:265, old:null, cat:"beverages", badge:null, emoji:"🍵" },
+    { id:12, name:"Nescafé Classic 200g", price:420, old:null, cat:"beverages", badge:"HOT", emoji:"☕" },
+    { id:13, name:"Omo Washing Powder 2kg", price:390, old:450, cat:"household", badge:"SALE", emoji:"🧺" },
+    { id:14, name:"Ariel Washing Powder 1kg", price:280, old:null, cat:"household", badge:null, emoji:"🫧" },
+    { id:15, name:"Domestos Bleach 750ml", price:150, old:null, cat:"household", badge:null, emoji:"🧹" },
+    { id:16, name:"Royco Beef Cubes 24-pack", price:95, old:null, cat:"groceries", badge:"HOT", emoji:"🧆" },
+    { id:17, name:"Fresh Tomatoes 1kg", price:80, old:null, cat:"fresh", badge:null, emoji:"🍅" },
+    { id:18, name:"Avocados (3 pack)", price:120, old:null, cat:"fresh", badge:"NEW", emoji:"🥑" },
+    { id:19, name:"Bananas 1kg", price:60, old:null, cat:"fresh", badge:null, emoji:"🍌" },
+    { id:20, name:"Mixed Vegetables 500g", price:95, old:null, cat:"fresh", badge:null, emoji:"🥦" },
+    { id:21, name:"Pringles Original 165g", price:320, old:350, cat:"snacks", badge:"SALE", emoji:"🥔" },
+    { id:22, name:"Digestive Biscuits 400g", price:210, old:null, cat:"snacks", badge:null, emoji:"🍪" },
+    { id:23, name:"Nivea Body Lotion 250ml", price:380, old:420, cat:"personal", badge:"SALE", emoji:"🧴" },
+    { id:24, name:"Colgate Total Toothpaste 75ml", price:145, old:null, cat:"personal", badge:null, emoji:"🪥" },
+  ];
+
+  let cart = [];
+  let currentFilter = "all";
+
+  function renderProducts(list) {
+    const grid = document.getElementById("productGrid");
+    grid.innerHTML = "";
+    document.getElementById("productCount").textContent = `${list.length} products`;
+
+    list.forEach(p => {
+      const badgeClass = p.badge === "NEW" ? "new" : p.badge === "HOT" ? "hot" : "";
+      const inCart = cart.find(c => c.id === p.id);
+      grid.innerHTML += `
+        <div class="product-card" data-cat="${p.cat}" data-id="${p.id}">
+          ${p.badge ? `<div class="badge ${badgeClass}">${p.badge}</div>` : ""}
+          <div class="product-img" style="background:#f8f8f8;font-size:62px;display:flex;align-items:center;justify-content:center;height:160px;">${p.emoji}</div>
+          <div class="product-body">
+            <div class="product-category">${p.cat}</div>
+            <div class="product-name">${p.name}</div>
+            <div class="product-price">
+              <span class="currency">KES</span>${p.price.toLocaleString()}
+              ${p.old ? `<span class="old-price">KES ${p.old}</span>` : ""}
+            </div>
+            <button class="add-btn ${inCart ? 'added' : ''}" id="btn-${p.id}" onclick="addToCart(${p.id})">
+              ${inCart ? '✓ Added' : '+ Add to Cart'}
+            </button>
+          </div>
+        </div>`;
+    });
+  }
+
+  function filterCategory(cat, el) {
+    currentFilter = cat;
+    document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+    el.classList.add("active");
+    applyFilters();
+  }
+
+  function filterProducts() { applyFilters(); }
+
+  function applyFilters() {
+    const q = document.getElementById("searchInput").value.toLowerCase();
+    let filtered = products;
+    if (currentFilter !== "all") filtered = filtered.filter(p => p.cat === currentFilter);
+    if (q) filtered = filtered.filter(p => p.name.toLowerCase().includes(q));
+    renderProducts(filtered);
+  }
+
+  function addToCart(id) {
+    const p = products.find(x => x.id === id);
+    const existing = cart.find(x => x.id === id);
+    if (existing) {
+      existing.qty++;
+    } else {
+      cart.push({ ...p, qty: 1 });
+    }
+    updateCartCount();
+    const btn = document.getElementById(`btn-${id}`);
+    if (btn) { btn.textContent = "✓ Added"; btn.classList.add("added"); }
+    showToast(`${p.name.split(" ").slice(0,3).join(" ")} added to cart!`);
+  }
+
+  function updateCartCount() {
+    const total = cart.reduce((s, x) => s + x.qty, 0);
+    document.getElementById("cartCount").textContent = total;
+  }
+
+  function openCart() {
+    document.getElementById("overlay").classList.add("active");
+    renderCart();
+  }
+
+  function closeCart() {
+    document.getElementById("overlay").classList.remove("active");
+  }
+
+  function closeOnOverlay(e) {
+    if (e.target === document.getElementById("overlay")) closeCart();
+  }
+
+  function renderCart() {
+    const container = document.getElementById("cartItems");
+    const summary = document.getElementById("cartSummary");
+
+    if (cart.length === 0) {
+      container.innerHTML = `<div class="cart-empty"><div class="empty-icon">🛒</div><p>Your cart is empty.<br>Start adding products!</p></div>`;
+      summary.style.display = "none";
+      return;
+    }
+
+    container.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-emoji">${item.emoji}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">KES ${(item.price * item.qty).toLocaleString()}</div>
+        </div>
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+        </div>
+        <button class="remove-btn" onclick="removeItem(${item.id})">🗑</button>
+      </div>`).join("");
+
+    const subtotal = cart.reduce((s, x) => s + x.price * x.qty, 0);
+    const delivery = subtotal >= 2000 ? 0 : 200;
+    const total = subtotal + delivery;
+
+    document.getElementById("subtotalVal").textContent = `KES ${subtotal.toLocaleString()}`;
+    document.getElementById("deliveryVal").textContent = delivery === 0 ? "FREE 🎉" : `KES ${delivery}`;
+    document.getElementById("totalVal").textContent = `KES ${total.toLocaleString()}`;
+
+    summary.style.display = "block";
+    document.getElementById("successMsg").style.display = "none";
+  }
+
+  function changeQty(id, delta) {
+    const item = cart.find(x => x.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) removeItem(id);
+    else { updateCartCount(); renderCart(); }
+  }
+
+  function removeItem(id) {
+    cart = cart.filter(x => x.id !== id);
+    const btn = document.getElementById(`btn-${id}`);
+    if (btn) { btn.textContent = "+ Add to Cart"; btn.classList.remove("added"); }
+    updateCartCount();
+    renderCart();
+  }
+
+  function placeOrder() {
+    const name = document.getElementById("buyerName").value.trim();
+    const phone = document.getElementById("buyerPhone").value.trim();
+    const address = document.getElementById("buyerAddress").value.trim();
+    const code = document.getElementById("mpesaCode").value.trim();
+
+    if (!name || !phone || !address || !code) {
+      showToast("⚠️ Please fill in all fields!"); return;
+    }
+
+    document.querySelector(".checkout-section").style.display = "none";
+    document.getElementById("successMsg").style.display = "block";
+    cart = [];
+    updateCartCount();
+    applyFilters();
+    showToast("🎉 Order confirmed! Thank you.");
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    document.getElementById("toastMsg").textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 3000);
+  }
+
+  // INIT
+  renderProducts(products);
+</script>
+</body>
+</html>
